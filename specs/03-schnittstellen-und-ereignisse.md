@@ -1,4 +1,4 @@
-# Bauplan 03: Dateiformate, Vertrag und Ereignisse
+# Keystone 03: Dateiformate, Vertrag und Ereignisse
 
 Status: Entwurf · 12.12.2026
 
@@ -60,7 +60,7 @@ Maschinenlesbare Fassung eines freigegebenen Dossiers, wie sie im Ereignis `desi
 
 | Typ | Richtung | Wann | Payload |
 |---|---|---|---|
-| `spec.approved` | konsumiert (Feed) | Spec mit `design_relevant` freigegeben | Bauplan legt einen Dossier-Entwurf als PR im Produkt-Repo an (Vorlage, optional Agentenvorschlag) |
+| `spec.approved` | konsumiert (Feed) | Spec mit `design_relevant` freigegeben | Keystone legt einen Dossier-Entwurf als PR im Produkt-Repo an (Vorlage, optional Agentenvorschlag) |
 | `design.approved` | produziert | Merge eines Freigabe-PR (A-7) | `sdlc-design/v1` |
 | `risk.accepted` | produziert | neu akzeptiertes Risiko | `design_ref`, Threat-ID, STRIDE, `accepted_by`, `review_on` |
 
@@ -75,5 +75,5 @@ Zustellung nach der Zustellregel (`sdlc-kette.md` 6.1): `design.approved` ist ei
 | Prüfstand | `register.json` (ADRs, Status, Nachfolger, Container ↔ Pfade, offene Risiken) | Datei aus dem Register-Lauf, URL konfigurierbar |
 | company-mcp | Nachweis übernimmt `sdlc-design/v1` je Spec; Lücken `THREAT_MODEL_MISSING`, `DESIGN_NOT_APPROVED` | Ereignisse |
 | company-brain | Indiziert `docs/adr`, `docs/design` | lesend über Git |
-| Schild | Liest `threats.yaml` (z. B. DAST Pflicht bei offenen Spoofing-/Tampering-Einträgen) | Datei |
-| Pforte | App-Rolle `design.publish` für die Bauplan-Action | Client Credentials / CI-Föderation |
+| Aegis | Liest `threats.yaml` (z. B. DAST Pflicht bei offenen Spoofing-/Tampering-Einträgen) | Datei |
+| Portcullis | App-Rolle `design.publish` für die Keystone-Action | Client Credentials / CI-Föderation |

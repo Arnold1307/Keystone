@@ -1,4 +1,4 @@
-# Bauplan 01: Vision und Abgrenzung
+# Keystone 01: Vision und Abgrenzung
 
 Status: Entwurf · 12.12.2026 · Löst WS-20 ab (Anforderungen A-1 bis A-6 sind hier aufgegangen)
 
@@ -18,7 +18,7 @@ WS-20 ist weiter umgesetzt, als die Aufgabenliste zeigt:
 - company-mcp kennt die Lücke `THREAT_MODEL_MISSING` (`EvidenceGaps`).
 - `sdlc-plattform/scripts/adr-register.py` erzeugt das ADR-Register der Plattform.
 
-Es fehlen: Dossier für größere Vorhaben, Bedrohungsmodell als prüfbare Datei, Freigabe G1a, Register über alle Repos, Prüfstand-Hinweise und ein Absender für die Bedrohungsmodell-Flags (A-14). Bauplan baut darauf auf und ersetzt nur `adr-register.py`.
+Es fehlen: Dossier für größere Vorhaben, Bedrohungsmodell als prüfbare Datei, Freigabe G1a, Register über alle Repos, Prüfstand-Hinweise und ein Absender für die Bedrohungsmodell-Flags (A-14). Keystone baut darauf auf und ersetzt nur `adr-register.py`.
 
 ## Ziel
 
@@ -38,11 +38,11 @@ Jede Spec, die Architektur, Schnittstellen, Datenklassen ab `vertraulich` oder k
 
 | Nachbar | Grenze |
 |---|---|
-| SpecLab | SpecLab setzt das Flag `design_relevant` und nennt Kriterien. Bauplan schreibt keine Kriterien. Die frühere Idee, `## Design` vollständig in `factory-spec/v1` zu führen (WS-20 A-1), wird reduziert: Die Spec trägt nur `design_ref`, das Dossier lebt im Produkt-Repo. |
+| SpecLab | SpecLab setzt das Flag `design_relevant` und nennt Kriterien. Keystone schreibt keine Kriterien. Die frühere Idee, `## Design` vollständig in `factory-spec/v1` zu führen (WS-20 A-1), wird reduziert: Die Spec trägt nur `design_ref`, das Dossier lebt im Produkt-Repo. |
 | ACTOR | ACTOR liest das Dossier als Kontext für Agenten und hält Aufgaben einer `design_relevant`-Spec bis `design.approved` zurück. |
-| Prüfstand | Prüfstand führt die Prüfung aus (Hinweis bei verletzten oder abgelösten ADRs); Bauplan liefert Register und Regeln. |
-| Schild | Bauplan beschreibt Bedrohungen und Gegenmaßnahmen. Schild prüft technisch (SAST, DAST) und nutzt das Bedrohungsmodell zur Auswahl der Prüfungen. |
-| company-brain | company-brain indiziert Dossiers und ADRs als Wissen (lesend). Bauplan ist die Quelle. |
+| Prüfstand | Prüfstand führt die Prüfung aus (Hinweis bei verletzten oder abgelösten ADRs); Keystone liefert Register und Regeln. |
+| Aegis | Keystone beschreibt Bedrohungen und Gegenmaßnahmen. Aegis prüft technisch (SAST, DAST) und nutzt das Bedrohungsmodell zur Auswahl der Prüfungen. |
+| company-brain | company-brain indiziert Dossiers und ADRs als Wissen (lesend). Keystone ist die Quelle. |
 | sdlc-plattform | Die Portfolio-ADRs (ADR-001 ff.) bleiben dort und werden im Register mitgeführt. |
 
 ## Recherche: Stand der Praxis
