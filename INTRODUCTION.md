@@ -11,3 +11,9 @@ SpecLab beschreibt, was gebaut werden soll; Keystone soll festhalten, wie es geb
 3. Der [Format- und Ereignisentwurf](specs/03-schnittstellen-und-ereignisse.md) zeigt Beispieldateien und Übergaben; der [Umsetzungsplan](specs/04-architektur-und-plan.md) beschreibt Meilensteine.
 
 Das Repository enthält derzeit nur Spezifikationen. `keystone check`, Register und Vorlagen sind geplant und hier noch nicht ausführbar.
+
+## Lokale Testdaten
+
+Es gibt keine ausführbaren Befehle, Testkonten oder Login-Oberfläche.
+Architektur- und Designbeispiele in den Specs sind Entwürfe, keine Runtime-
+Fixtures; siehe [docs/local-demo.md](docs/local-demo.md).
