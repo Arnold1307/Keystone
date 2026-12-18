@@ -2,6 +2,10 @@
 
 > **Status: Entwurf.** Die Specs warten auf Freigabe; dieses Repository enthält noch keinen Code. Keystone ist Phase 2 der SDLC-Kette.
 
+> **Lokale Testkonten:** Nicht anwendbar, da es noch keine ausfuehrbare Anwendung
+> gibt. Es gibt keine Login-Seite und daher keinen authentifizierten UI-Screenshot;
+> Design- und Architekturbeispiele stehen in den Specs.
+
 Keystone soll technische Entscheidungen und Risiken als Dateien im Produkt-Repository nachvollziehbar machen: Design-Dossiers, ADRs, C4-Modelle und Bedrohungsmodelle. Menschliche Reviews geben das Design frei; Keystone soll es prüfen und ein repoübergreifendes Register erzeugen.
 
 ![Geplanter Keystone-Ablauf](docs/overview.svg)
