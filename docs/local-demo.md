@@ -1,5 +1,7 @@
 # Keystone: lokaler Testumfang
 
+Weiterführende Projekt- und Änderungsregeln: [Engineering- und Spezifikationsleitfaden](engineering-guide.md).
+
 Keystone ist derzeit ein Spezifikationsentwurf. `keystone check`, Register und
 Vorlagen sind nicht implementiert; es gibt keine ausführbaren Tests, Konten,
 Login-Oberfläche oder lokale Runtime-Fixtures.
