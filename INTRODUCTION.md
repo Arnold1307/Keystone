@@ -17,3 +17,9 @@ Das Repository enthält derzeit nur Spezifikationen. `keystone check`, Register 
 Es gibt keine ausführbaren Befehle, Testkonten oder Login-Oberfläche.
 Architektur- und Designbeispiele in den Specs sind Entwürfe, keine Runtime-
 Fixtures; siehe [docs/local-demo.md](docs/local-demo.md).
+
+## Engineering-Leitfaden und Agenten
+
+- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
+- [Agent-Anweisungen](AGENTS.md)
+- [Skills](.agents/skills/) und [Agents](.agents/agents/)
