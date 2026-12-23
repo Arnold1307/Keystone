@@ -13,5 +13,5 @@ Read [the engineering guide](../../../docs/engineering-guide.md), all four [`spe
 2. Trace the decision to requirements and all affected interfaces/events.
 3. Describe affected trust boundaries, data flows, failure modes, and security assumptions; distinguish validated facts from assumptions.
 4. Keep options and unresolved decisions visible. Do not describe a proposed control as deployed behavior.
-5. Check Markdown links and run `git diff --check`. No executable test suite is present in this specification repository.
+5. Compare each claim with `src/` and the README section "Grenzen": the specs describe more than the code does. Run `pytest`, `python demo/run_demo.py` and `git diff --check`, and check Markdown links.
 
