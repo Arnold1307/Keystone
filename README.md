@@ -1,34 +1,61 @@
 # Keystone – Architektur, Design und Bedrohungsmodell
 
-> **Status: Entwurf.** Die Specs warten auf Freigabe; dieses Repository enthält noch keinen Code. Keystone ist Phase 2 der SDLC-Kette.
+> **Ein akzeptiertes Risiko läuft ab. Danach wird die CI rot, bis ein Mensch neu entscheidet.**
 
-> **Lokale Testkonten:** Nicht anwendbar, da es noch keine ausfuehrbare Anwendung
-> gibt. Es gibt keine Login-Seite und daher keinen authentifizierten UI-Screenshot;
-> Design- und Architekturbeispiele stehen in den Specs.
-> [Lokaler Testdaten- und Funktionsumfang](docs/local-demo.md).
+Architekturentscheidungen und Risiken veralten unbemerkt in Wikis. Keystone hält sie als Markdown und YAML neben dem Code, prüft sie bei jedem Pull Request und zählt nur Freigaben von Menschen.
 
-Keystone soll technische Entscheidungen und Risiken als Dateien im Produkt-Repository nachvollziehbar machen: Design-Dossiers, ADRs, C4-Modelle und Bedrohungsmodelle. Menschliche Reviews geben das Design frei; Keystone soll es prüfen und ein repoübergreifendes Register erzeugen.
+Status: **erste Version (0.1.0)**, Kommandozeile und GitHub Action, noch ohne Einsatz in einem fremden Team · Phase 2 der SDLC-Kette · MIT
 
-![Geplanter Keystone-Ablauf](docs/overview.svg)
+## In zwei Minuten ausprobieren
 
-## Geplanter Umfang
+Braucht Python 3.12 oder neuer. Kein Server, kein Konto.
 
-- Dossiers, ADRs, Modelle und akzeptierte Risiken auf Vollständigkeit und Aktualität prüfen.
-- Freigaben aus PR-Reviews erkennen und `design.approved` sowie `risk.accepted` melden.
-- Ein statisches Register und Vorlagen für Architektur-Fitness-Funktionen bereitstellen.
+```bash
+git clone https://github.com/Arnold1307/Keystone.git && cd Keystone
+pip install -e ".[test]"
+python demo/run_demo.py     # erfundene Daten, Ergebnis in out/demo
+```
 
-Geplant sind Python 3.12, Structurizr CLI und ein statisches Portal ohne Server oder Datenbank. `keystone check` ist ein **geplanter**, hier noch nicht verfügbarer Befehl. Das bestehende Plattform-ADR-Register soll in M1 abgelöst werden.
+Im eigenen Repo:
 
-## Einstieg und Dokumentation
+```bash
+keystone check .
+```
 
-- [Einführung und Onboarding](INTRODUCTION.md)
-- [Vision und Abgrenzung](specs/01-vision-und-abgrenzung.md)
-- [Anforderungen und Akzeptanzkriterien](specs/02-anforderungen.md)
-- [Dateiformate und Ereignisse](specs/03-schnittstellen-und-ereignisse.md)
-- [Architektur und Umsetzungsplan](specs/04-architektur-und-plan.md)
+## Befehle
 
-## Engineering-Leitfaden und Agenten
+| Befehl | Zweck |
+|---|---|
+| `keystone check [repo]` | ADRs, Dossiers und Risiken prüfen, wahlweise als SARIF |
+| `keystone adr <Titel>` | neue Entscheidung aus Vorlage |
+| `keystone dossier <Titel> --product … --spec …` | neues Design-Dossier |
+| `keystone publish <DES-…> --approvals …` | `design.approved` schreiben, wenn Architektur und bei Bedrohungsmodell Security zugestimmt haben |
+| `keystone register <repos…>` | Übersicht aller Entscheidungen und Risiken als HTML und JSON |
 
-- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
-- [Agent-Anweisungen](AGENTS.md)
-- [Skills](.agents/skills/) und [Agents](.agents/agents/)
+Exit-Codes: `0` in Ordnung, `1` Befund, `2` Fehler im Aufruf oder in einer Datei.
+
+Keystone schreibt Ereignisse nach `sdlc-event/v1` in eine Datei (`--events`). Prüfen und zustellen übernimmt `sdlc-events` aus [sdlc-contracts](https://github.com/Arnold1307/sdlc-contracts).
+
+## In GitHub Actions
+
+```yaml
+permissions: { contents: read }
+steps:
+  - uses: actions/checkout@v7
+  - uses: Arnold1307/Keystone@main     # für den Betrieb auf einen Commit festlegen
+    with:
+      args: check
+```
+
+## Grenzen
+
+- Freigaben kommen als JSON-Liste (Login, Gruppe, Zeit). Keystone fragt GitHub nicht selbst ab.
+- Kein Structurizr-Export und keine Vorlagen für Fitness-Funktionen, anders als in den Specs vorgesehen.
+
+## Mehr
+
+- [Einführung](INTRODUCTION.md) und [Demo im Detail](docs/local-demo.md)
+- [Engineering-Leitfaden](docs/engineering-guide.md) und [Agent-Anweisungen](AGENTS.md)
+- [Zielbild als Grafik](docs/overview.svg). Es zeigt mehr, als heute umgesetzt ist.
+- Specs: [01](specs/01-vision-und-abgrenzung.md), [02](specs/02-anforderungen.md), [03](specs/03-schnittstellen-und-ereignisse.md), [04](specs/04-architektur-und-plan.md). Sie beschreiben das Ziel; bei Abweichungen gilt der Code und der Abschnitt „Grenzen“.
+- Alle Werkzeuge zusammen: `python chain-demo/run.py` in [sdlc-plattform](https://github.com/Arnold1307/sdlc-plattform)
