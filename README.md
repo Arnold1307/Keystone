@@ -6,6 +6,16 @@ Architekturentscheidungen und Risiken veralten unbemerkt in Wikis. Keystone häl
 
 Status: **erste Version (0.1.0)**, Kommandozeile und GitHub Action, noch ohne Einsatz in einem fremden Team · Phase 2 der SDLC-Kette · MIT
 
+## So sieht es aus
+
+![Keystone-Demo: Freigabe fehlt, später läuft ein akzeptiertes Risiko ab](docs/screenshots/demo.png)
+
+**Was du siehst:** Ohne Zustimmung von Security gibt es keine Freigabe. Später ist die Risiko-Akzeptanz abgelaufen, und `check` meldet einen Fehler.
+
+![Architekturregister mit abgelaufenem Risiko und einer Entscheidung](docs/screenshots/register.png)
+
+**Das Register** fasst Entscheidungen und Risiken mehrerer Repos auf einer Seite zusammen, die auch offline funktioniert. Alle Daten sind erfunden.
+
 ## In zwei Minuten ausprobieren
 
 Braucht Python 3.12 oder neuer. Kein Server, kein Konto.
@@ -51,6 +61,13 @@ steps:
 
 - Freigaben kommen als JSON-Liste (Login, Gruppe, Zeit). Keystone fragt GitHub nicht selbst ab.
 - Kein Structurizr-Export und keine Vorlagen für Fitness-Funktionen, anders als in den Specs vorgesehen.
+
+## Mitwirken und Sicherheit
+
+- **`main` ist geschützt.** Nur der Inhaber `Arnold1307` kann dort pushen oder Pull Requests mergen. Force-Push und Löschen von `main` sind für alle gesperrt.
+- **Änderungen von anderen** laufen über einen eigenen Branch oder Fork und einen Pull Request. Zuständig für das Review ist laut [CODEOWNERS](.github/CODEOWNERS) der Inhaber.
+- **Keine Geheimnisse ins Repo.** `.env`-Dateien und private Schlüssel sind per `.gitignore` ausgeschlossen; Secret Scanning mit Push Protection ist eingeschaltet.
+- **Sicherheitslücken** bitte vertraulich melden: [SECURITY.md](SECURITY.md).
 
 ## Mehr
 
