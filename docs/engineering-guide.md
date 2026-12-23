@@ -35,3 +35,8 @@ Die [Projektübersicht](overview.svg) dient zur Orientierung. Bei Konflikten zwi
 
 Die [Demo](local-demo.md) zeigt, was lokal läuft. Keystone beschreibt Architektur- und Designentscheidungen; operative Security-Checks und Geheimnisverwaltung liegen bei den dafür vorgesehenen Komponenten.
 
+## Git-Historie und Pull Requests
+
+Für freigegebene Historienbereinigungen gilt die lokale
+[Checkliste](../.agents/skills/git-historienbereinigung/SKILL.md): Zugangsdaten zuerst
+sperren oder rotieren, Referenzen und Sicherungen prüfen und GitHub-PR-Refs gesondert behandeln.
