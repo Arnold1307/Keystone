@@ -1,12 +1,14 @@
-# Keystone: lokaler Testumfang
+# Keystone: Demo und lokale Daten
 
-Weiterführende Projekt- und Änderungsregeln: [Engineering- und Spezifikationsleitfaden](engineering-guide.md).
+```bash
+pip install -e ".[test]"
+python demo/run_demo.py
+pytest
+```
 
-Keystone ist derzeit ein Spezifikationsentwurf. `keystone check`, Register und
-Vorlagen sind nicht implementiert; es gibt keine ausführbaren Tests, Konten,
-Login-Oberfläche oder lokale Runtime-Fixtures.
+Die Demo nutzt nur erfundene Daten (`example.org`) und schreibt nach `out/demo`. Der Ordner wird bei jedem Lauf neu
+angelegt und nicht eingecheckt. Weicht ein Schritt vom erwarteten Exit-Code ab, bricht sie ab; die CI führt sie deshalb mit aus.
 
-Design-Dossiers und Bedrohungsmodelle in den Specs sind Beispiele für das
-geplante Format, nicht gespeicherte Anwendungsdaten. Daher gibt es keinen
-authentifizierten UI-Screenshot. Siehe [README](../README.md) und
-[INTRODUCTION](../INTRODUCTION.md).
+Es gibt keine Anwendung mit Login und daher keine Testkonten.
+
+Regeln für Änderungen: [Engineering-Leitfaden](engineering-guide.md) · [README](../README.md)

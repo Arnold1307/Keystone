@@ -1,25 +1,24 @@
-# Einführung in Keystone
+# Einstieg in Keystone
 
-SpecLab beschreibt, was gebaut werden soll; Keystone soll festhalten, wie es gebaut wird und welche Risiken akzeptiert sind. Die maßgeblichen Designdateien liegen im jeweiligen Produkt-Repository, nicht in einer separaten Modellierungsdatenbank.
+Ein akzeptiertes Risiko läuft ab. Danach wird die CI rot, bis ein Mensch neu entscheidet.
 
-![Geplanter Keystone-Ablauf](docs/overview.svg)
+1. Die Demo starten: `python demo/run_demo.py`. Sie zeigt den guten und den schlechten Fall.
+2. Das Werkzeug auf ein eigenes Repo loslassen: `keystone check .`.
+3. Bei Interesse in die CI nehmen, siehe [README](README.md#in-github-actions).
 
-## Erste Schritte
+Was Keystone nicht kann, steht im [README unter Grenzen](README.md#grenzen).
 
-1. Lies die [Vision](specs/01-vision-und-abgrenzung.md) und die Grenzen zu SpecLab, ACTOR und Aegis.
-2. Prüfe in den [Anforderungen](specs/02-anforderungen.md), wann ein Dossier und Bedrohungsmodell nötig sind und wer freigeben muss.
-3. Der [Format- und Ereignisentwurf](specs/03-schnittstellen-und-ereignisse.md) zeigt Beispieldateien und Übergaben; der [Umsetzungsplan](specs/04-architektur-und-plan.md) beschreibt Meilensteine.
+## Aufbau
 
-Das Repository enthält derzeit nur Spezifikationen. `keystone check`, Register und Vorlagen sind geplant und hier noch nicht ausführbar.
+Code in `src/keystone/`, Tests in `tests/`:
 
-## Lokale Testdaten
+- `checks.py`: Regeln für `keystone check`. Reine Dateiprüfung, offline und ohne Nebenwirkung.
+- `cli.py`: Architektur als Code. Exit-Codes: 0 in Ordnung, 1 Befund, 2 Fehler.
+- `events.py`: Ereignisse im Umschlag sdlc-event/v1. Werkzeuge schreiben JSON-Zeilen; gesendet wird getrennt.
+- `model.py`: Liest ADRs, Design-Dossiers und Bedrohungsmodelle aus einem Repo.
+- `publish.py`: Baut design.approved und risk.accepted, wenn die nötigen Menschen zugestimmt haben.
+- `register.py`: Register über mehrere Repos: JSON für Werkzeuge, eine HTML-Datei für Menschen.
+- `scaffold.py`: Vorlagen für neue ADRs, Dossiers und Bedrohungsmodelle.
 
-Es gibt keine ausführbaren Befehle, Testkonten oder Login-Oberfläche.
-Architektur- und Designbeispiele in den Specs sind Entwürfe, keine Runtime-
-Fixtures; siehe [docs/local-demo.md](docs/local-demo.md).
-
-## Engineering-Leitfaden und Agenten
-
-- [Engineering- und Spezifikationsleitfaden](docs/engineering-guide.md)
-- [Agent-Anweisungen](AGENTS.md)
-- [Skills](.agents/skills/) und [Agents](.agents/agents/)
+Die [Specs](specs/) beschreiben das Zielbild und sind weiter gefasst als der Code. Regeln für Änderungen stehen im
+[Engineering-Leitfaden](docs/engineering-guide.md).
